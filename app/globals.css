@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+
+  --color-obsidian: #0d0d10;
+  --color-charcoal: #141418;
+  --color-panel: #16161b;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-signal: #f04416;
+  --color-signal-hover: #ff5728;
+  --color-ink: #f4f4f6;
+  --color-ink-muted: #9696a0;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #0d0d10;
+    color: #f4f4f6;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Signature chamfered architectural corners inspired by aerospace panels */
+.chamfer-tr {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.chamfer-tr-lg {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.chamfer-tl-br {
+  clip-path: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Atmospheric dark hero vignette & radial floor mist matching the stealth aesthetic */
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 60%, rgba(240, 68, 22, 0.14) 0%, rgba(240, 68, 22, 0.03) 45%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 15% 88%, rgba(165, 165, 178, 0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 88% 82%, rgba(140, 140, 156, 0.08) 0%, transparent 62%),
+    radial-gradient(ellipse 80% 55% at 50% 18%, rgba(255, 255, 255, 0.035) 0%, transparent 65%),
+    #0d0d10;
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-slow {
+  animation: slowOrbit 90s linear infinite;
+}
+
+.orbit-slow-reverse {
+  animation: slowOrbitReverse 120s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-slow,
+  .orbit-slow-reverse {
+    animation: none;
+  }
+}
+
+/* Custom architectural WebKit scrollbar matching DRN · OS hardware aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #09090b;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+::-webkit-scrollbar-track:horizontal {
+  border-left: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    #f04416 0px,
+    #f04416 3px,
+    #2a2a33 3px,
+    #2a2a33 calc(100% - 3px),
+    #f04416 calc(100% - 3px),
+    #f04416 100%
+  );
+  border-radius: 0;
+  border-left: 1px solid #09090b;
+  border-right: 1px solid #09090b;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(
+    to right,
+    #f04416 0px,
+    #f04416 3px,
+    #2a2a33 3px,
+    #2a2a33 calc(100% - 3px),
+    #f04416 calc(100% - 3px),
+    #f04416 100%
+  );
+  border-left: none;
+  border-right: none;
+  border-top: 1px solid #09090b;
+  border-bottom: 1px solid #09090b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    #ff5728 0px,
+    #ff5728 4px,
+    #3d3d4a 4px,
+    #3d3d4a calc(100% - 4px),
+    #ff5728 calc(100% - 4px),
+    #ff5728 100%
+  );
+}
+
+::-webkit-scrollbar-thumb:horizontal:hover {
+  background: linear-gradient(
+    to right,
+    #ff5728 0px,
+    #ff5728 4px,
+    #3d3d4a 4px,
+    #3d3d4a calc(100% - 4px),
+    #ff5728 calc(100% - 4px),
+    #ff5728 100%
+  );
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #f04416;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: #09090b;
+}
+
+/* Firefox fallback (scoped so Chromium continues using ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a33 #09090b;
+  }
+}
+

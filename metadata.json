@@ -1,0 +1,6 @@
+{
+  "name": "DRN · OS",
+  "description": "Autonomous aerial operating system and stealth carbon quadcopter platform built for precision cinematography, infrastructure inspection, and industrial missions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
