@@ -2,6 +2,8 @@
 
 Landing page for **DRN · OS**, an autonomous aerial operating system and carbon-fiber quadcopter platform. Built with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Three.js, and Framer Motion (`motion`).
 
+<img width="2608" height="1496" alt="Macbook-Air-localhost (7)" src="https://github.com/user-attachments/assets/9061b104-e2e4-4528-b454-cc0df67a64cc" />
+
 ## Features
 
 - **Interactive 3D Hero Centerpiece**: Procedural matte-carbon stealth quadcopter rendered in Three.js (`HeroDroneScene`) with pointer-reactive banking, spinning rotors, studio PBR lighting (`RoomEnvironment`), and a software WebGL performance guard.
